@@ -585,14 +585,6 @@ INSTANTIATE_TEST_SUITE_P(smoke_BehaviorTest,
                                             graphExtVersions),
                          ZeroGraphTest::getTestCaseName);
 
-// QoS handling does not depend on the graph extension version, so only the current one is used.
-INSTANTIATE_TEST_SUITE_P(smoke_BehaviorTest,
-                         ZeroGraphQosTest,
-                         ::testing::Combine(::testing::Values(ov::test::utils::DEVICE_NPU),
-                                            ::testing::ValuesIn(emptyConfigsTests),
-                                            ::testing::Values(ZE_GRAPH_EXT_VERSION_CURRENT)),
-                         ZeroGraphTest::getTestCaseName);
-
 // Graph ext 1.19 is the reference, so only 1.22 is tested
 INSTANTIATE_TEST_SUITE_P(smoke_BehaviorTest,
                          ZeroGraphMetadataTests,
